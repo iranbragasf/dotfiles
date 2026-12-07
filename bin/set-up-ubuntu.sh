@@ -78,7 +78,6 @@ install_flatpaks() {
         com.discordapp.Discord \
         com.slack.Slack \
         org.nickvision.tubeconverter \
-        com.github.johnfactotum.Foliate \
         com.obsproject.Studio \
         com.mattjakeman.ExtensionManager
 }
@@ -188,14 +187,41 @@ EOF
 
     # Install DataGrip
     local datagrip_download_url=$(curl -sS "https://data.services.jetbrains.com/products/releases?code=DB&latest=true" | jq -r ".DG[0].downloads.linux.link")
-    wget -qO datagrip.tar.gz "$datagrip_download_url"
+    wget -qO datagrip-latest.tar.gz "$datagrip_download_url"
     mkdir -v datagrip
-    tar -xvf ./datagrip.tar.gz --strip-components=1 -C ./datagrip
+    tar -xvf ./datagrip-latest.tar.gz --strip-components=1 -C ./datagrip
     cd datagrip
     ./bin/datagrip
     cd -
 
+    # Install Cursor CLI
+    curl https://cursor.com/install -fsS | bash
+
     # TODO: install Copyous: https://extensions.gnome.org/extension/8834/copyous
+
+    # Install Syncthing
+    sudo curl -L -o /etc/apt/keyrings/syncthing-archive-keyring.gpg https://syncthing.net/release-key.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/syncthing-archive-keyring.gpg] https://apt.syncthing.net/ syncthing stable-v2" | sudo tee /etc/apt/sources.list.d/syncthing.list
+    sudo apt update
+    sudo apt install syncthing
+    systemctl --user enable syncthing.service
+
+    # Install Rclone
+    curl https://rclone.org/install.sh | sudo bash
+    local google_drive_client_id=$(bw get item 'Rclone Google Drive client secret' | jq -r '.notes' | jq -r '.installed.client_id')
+    local google_drive_client_secret=$(bw get item 'Rclone Google Drive client secret' | jq -r '.notes' | jq -r '.installed.client_secret')
+    rclone config create google-drive drive \
+        --config="$XDG_CONFIG_HOME/rclone/rclone.conf" \
+        client_id="$google_drive_client_id" \
+        client_secret="$google_drive_client_secret" \
+        scope="drive"
+    systemctl --user enable rclone-google-drive.service
+
+    # Install Obsidian
+    local obsidian_download_url=$(curl -sS "https://api.github.com/repos/obsidianmd/obsidian-releases/releases/latest" | jq -r '.assets[] | select(.name | endswith(".deb")) | .browser_download_url')
+    wget -qO obsidian_latest_amd64.deb "$obsidian_download_url"
+    sudo apt install -y ./obsidian_latest_amd64.deb
+    mkdir -vp ~/personal/obsidian-vault
 
     install_python_packages
     install_node_packages
@@ -255,6 +281,9 @@ copy_wallpapers() {
 }
 
 set_up_gnome() {
+    # Give dconf-editor a try:
+    # - https://apps.gnome.org/pt-BR/DconfEditor
+    # - https://plus.diolinux.com.br/t/dconf-gerenciando-configuracoes-no-gnome/72740
     gsettings set org.gnome.desktop.background picture-uri "file://$XDG_DATA_HOME/backgrounds/mblabs.png"
     gsettings set org.gnome.desktop.background picture-uri-dark "file://$XDG_DATA_HOME/backgrounds/mblabs.png"
     gsettings set org.gnome.desktop.interface clock-format "12h"

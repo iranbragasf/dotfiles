@@ -9,7 +9,7 @@ main() {
         exit 1
     fi
 
-    local IGNORE_LIST=(".git" "bin" "README.md" "ssh" "copyq" "bash")
+    local IGNORE_LIST=(".git" "bin" "README.md" "ssh" "copyq" "bash" "systemd")
 
     for dir in "$DOTFILES_DIR"/*/; do
         local dirname=$(basename "$dir")
@@ -30,8 +30,8 @@ main() {
         ln -sv "$DOTFILES_DIR/ssh/config" "$HOME/.ssh/config"
     fi
 
-    if [[ ! -L "$HOME" && ! -e "$HOME" ]]; then
-        ln -sv "$DOTFILES_DIR/bash/.bash_aliases" "$HOME/.bash_aliases"
+    if [[ ! -L "$XDG_CONFIG_HOME/systemd/user/rclone-google-drive.service" && ! -e "$XDG_CONFIG_HOME/systemd/user/rclone-google-drive.service" ]]; then
+        ln -sv "$DOTFILES_DIR/systemd/rclone-google-drive.service" "$XDG_CONFIG_HOME/systemd/user/rclone-google-drive.service"
     fi
 }
 
