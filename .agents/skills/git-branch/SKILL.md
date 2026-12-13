@@ -1,6 +1,6 @@
 ---
 name: git-branch
-description: "Intelligent Git Flow branch creator that analyzes git status/diff and creates appropriate branches following the nvie Git Flow branching model."
+description: "Intelligent Git Flow branch namer that analyzes git status/diff, suggests an appropriate branch name following the nvie Git Flow branching model and creates it upon confirmation."
 ---
 
 > Adapted from [github/awesome-copilot `git-flow-branch-creator` skill](https://github.com/github/awesome-copilot/blob/main/skills/git-flow-branch-creator/SKILL.md).
@@ -10,9 +10,9 @@ description: "Intelligent Git Flow branch creator that analyzes git status/diff 
 ```xml
 <instructions>
 	<title>Git Flow Branch Creator</title>
-	<description>This prompt analyzes your current git changes using git status and git diff (or git diff --cached), then intelligently determines the appropriate branch type according to the Git Flow branching model and creates a semantic branch name.</description>
+	<description>This prompt analyzes your current git changes using git status and git diff (or git diff --cached), then intelligently determines the appropriate branch type according to the Git Flow branching model and suggests a semantic branch name.</description>
 	<note>
-		Just run this prompt and the agent will analyze your changes and create the appropriate Git Flow branch for you.
+		Run this prompt and the agent will analyze your changes, suggest the appropriate Git Flow branch name and ask if you want the branch created.
 	</note>
 </instructions>
 ```
@@ -26,8 +26,8 @@ description: "Intelligent Git Flow branch creator that analyzes git status/diff 
 3. Analyze the changes using the Git Flow Branch Analysis Framework below.
 4. Determine the appropriate branch type based on the analysis.
 5. Generate a semantic branch name following Git Flow conventions.
-6. Create the branch and switch to it automatically.
-7. Provide a summary of the analysis and next steps.
+6. Present the suggested branch name (ready to copy) along with a brief summary of the analysis.
+7. Ask the user if they want the branch to be created. Only create and switch to it if they confirm.
 
 ## Git Flow Branch Analysis Framework
 
@@ -258,7 +258,9 @@ description: "Intelligent Git Flow branch creator that analyzes git status/diff 
 	</analysis-summary>
 
 	<branch-creation>
-		<command>git checkout -b [branch-name] [source-branch]</command>
+		<suggestion>Present the suggested branch name (and target source branch) without running git checkout yet</suggestion>
+		<ask-user>Ask the user if they want the branch to be created</ask-user>
+		<command>Only if confirmed: git checkout -b [branch-name] [source-branch]</command>
 		<confirmation>Verify branch creation and current branch status</confirmation>
 		<next-steps>Provide guidance on next actions (commit changes, push branch, etc.)</next-steps>
 	</branch-creation>
