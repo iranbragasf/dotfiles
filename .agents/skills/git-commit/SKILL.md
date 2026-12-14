@@ -79,4 +79,4 @@ Always include body for: breaking changes, security fixes, data migrations, anyt
 
 ## Boundaries
 
-Output the commit message as a code block ready to paste. Do not stage files, run `git commit` or amend on your own. At the end, ask the user if they want to commit the changes with the generated message. If they confirm, commit them. "stop caveman-commit" or "normal mode": revert to verbose commit style.
+Output the commit message as a code block ready to paste. Do not stage files, run `git commit` or amend on your own. At the end, ask the user if they want to commit the changes with the generated message. If they confirm, commit them.

@@ -1,6 +1,9 @@
 ---
 name: git-branch
-description: "Intelligent Git Flow branch namer that analyzes git status/diff, suggests an appropriate branch name following the nvie Git Flow branching model and creates it upon confirmation."
+description: >-
+    Intelligent Git Flow branch namer that analyzes git status/diff, suggests an
+    appropriate branch name following the nvie Git Flow branching model and
+    creates it upon confirmation. Use when creating a new branch.
 ---
 
 > Adapted from [github/awesome-copilot `git-flow-branch-creator` skill](https://github.com/github/awesome-copilot/blob/main/skills/git-flow-branch-creator/SKILL.md).
