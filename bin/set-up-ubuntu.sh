@@ -65,6 +65,8 @@ install_python_packages() {
 
 install_node_packages() {
     npm install -g @bitwarden/cli
+    npm install -g @playwright/cli
+    playwright-cli install --skills=agents -g
 }
 
 set_up_flatpak() {
@@ -154,20 +156,6 @@ EOF
     mise completion bash --include-bash-completion-lib >"$XDG_DATA_HOME/bash-completion/completions/mise"
     install_mise_tools
 
-    # Install VS Code
-    wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor >microsoft.gpg
-    sudo install -D -o root -g root -m 644 microsoft.gpg /usr/share/keyrings/microsoft.gpg
-    sudo tee /etc/apt/sources.list.d/vscode.sources <<EOF
-Types: deb
-URIs: https://packages.microsoft.com/repos/code
-Suites: stable
-Components: main
-Architectures: amd64,arm64,armhf
-Signed-By: /usr/share/keyrings/microsoft.gpg
-EOF
-    sudo apt update
-    sudo apt install -y apt-transport-https code
-
     # Install AnyDesk
     sudo curl -fsSL https://keys.anydesk.com/repos/DEB-GPG-KEY -o /etc/apt/keyrings/keys.anydesk.com.asc
     sudo chmod a+r /etc/apt/keyrings/keys.anydesk.com.asc
@@ -194,9 +182,6 @@ EOF
     ./bin/datagrip
     cd -
 
-    # Install Cursor CLI
-    curl https://cursor.com/install -fsS | bash
-
     # TODO: install Copyous: https://extensions.gnome.org/extension/8834/copyous
 
     # Install Syncthing
@@ -222,6 +207,38 @@ EOF
     wget -qO obsidian_latest_amd64.deb "$obsidian_download_url"
     sudo apt install -y ./obsidian_latest_amd64.deb
     mkdir -vp ~/personal/obsidian-vault
+
+    # Install RTK
+    curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/master/install.sh | sh
+
+    # Install VS Code
+    wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor >microsoft.gpg
+    sudo install -D -o root -g root -m 644 microsoft.gpg /usr/share/keyrings/microsoft.gpg
+    sudo tee /etc/apt/sources.list.d/vscode.sources <<EOF
+Types: deb
+URIs: https://packages.microsoft.com/repos/code
+Suites: stable
+Components: main
+Architectures: amd64,arm64,armhf
+Signed-By: /usr/share/keyrings/microsoft.gpg
+EOF
+    sudo apt update
+    sudo apt install -y apt-transport-https code
+    rtk init --global --copilot
+    ln -s "$DOTFILES_DIR/.agents" "$HOME/.agents"
+
+    # Install Antigravity CLI
+    curl -fsSL https://antigravity.google/cli/install.sh | bash
+    rtk init --global --agent antigravity
+    agy plugin install context7@antigravity-plugins-partners
+    agy plugin install atlassian-twg-cli@antigravity-plugins-partners
+    agy plugin install figma@antigravity-plugins-partners
+    ln -s "$DOTFILES_DIR/.agents" "$HOME/.agents"
+
+    # Install Cursor CLI
+    curl -fsSL https://x.ai/cli/unified/install.sh | bash
+    rtk init --global --agent cursor
+    ln -s "$DOTFILES_DIR/.agents" "$HOME/.agents"
 
     install_python_packages
     install_node_packages
