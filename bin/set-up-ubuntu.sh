@@ -224,21 +224,21 @@ Signed-By: /usr/share/keyrings/microsoft.gpg
 EOF
     sudo apt update
     sudo apt install -y apt-transport-https code
-    rtk init --global --copilot
     ln -s "$DOTFILES_DIR/.agents" "$HOME/.agents"
+    rtk init -g --copilot
 
     # Install Antigravity CLI
     curl -fsSL https://antigravity.google/cli/install.sh | bash
-    rtk init --global --agent antigravity
     agy plugin install context7@antigravity-plugins-partners
     agy plugin install atlassian-twg-cli@antigravity-plugins-partners
     agy plugin install figma@antigravity-plugins-partners
     ln -s "$DOTFILES_DIR/.agents" "$HOME/.agents"
+    rtk init -g --agent antigravity
 
-    # Install Cursor CLI
-    curl -fsSL https://x.ai/cli/unified/install.sh | bash
-    rtk init --global --agent cursor
+    # Install Cursor (Grok Build) CLI
+    curl -fsSL https://grok.com/product/build/install.sh | bash
     ln -s "$DOTFILES_DIR/.agents" "$HOME/.agents"
+    rtk init -g --agent cursor
 
     install_python_packages
     install_node_packages
