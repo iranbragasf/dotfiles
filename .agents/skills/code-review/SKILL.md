@@ -5,7 +5,7 @@ description: >-
     correctness, maintainability, standards and specification. Trigger with a PR
     URL or diff, "review this before I merge", "is this code safe?", when
     checking a change for N+1 queries, injection risks, missing edge cases,
-    error handling gaps, coding standards compliance or spec conformance.
+    error handling gaps, coding standards adherence or spec conformance.
 argument-hint: "<PR URL, diff or file path>"
 ---
 
